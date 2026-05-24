@@ -51,10 +51,10 @@ export default function DemoSection() {
   const startStreaming = (presetData) => {
     setStatus('completed');
     
-    const summary = presetData.summary;
-    const keyPoints = presetData.keyPoints;
-    const important = presetData.important;
-    const insights = presetData.insights;
+    const summary = presetData.output.summary;
+    const keyPoints = presetData.output.keyPoints;
+    const important = presetData.output.important;
+    const insights = presetData.output.insights;
 
     let charIdx = 0;
     let pointsIdx = 0;
@@ -405,7 +405,7 @@ export default function DemoSection() {
                         </span>
                         <p className="text-xs sm:text-sm text-gray-200 leading-relaxed bg-white/5 border border-white/5 rounded-2xl p-4 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]">
                           {streamedSummary}
-                          {streamedSummary.length < demoPresets[selectedPreset === null ? 'en' : selectedPreset === 0 ? 'en' : selectedPreset === 1 ? 'ru' : 'kk'].summary.length && (
+                          {streamedSummary.length < demoPresets[selectedPreset === null ? 'en' : selectedPreset === 0 ? 'en' : selectedPreset === 1 ? 'ru' : 'kk'].output.summary.length && (
                             <span className="w-1 h-3.5 bg-cyan-400 animate-pulse inline-block align-middle ml-1" />
                           )}
                         </p>
@@ -427,7 +427,7 @@ export default function DemoSection() {
                               </span>
                               <p className="text-xs text-gray-300 leading-relaxed flex-1">
                                 {point}
-                                {point.length < demoPresets[selectedPreset === null ? 'en' : selectedPreset === 0 ? 'en' : selectedPreset === 1 ? 'ru' : 'kk'].keyPoints[idx].length && (
+                                {point.length < demoPresets[selectedPreset === null ? 'en' : selectedPreset === 0 ? 'en' : selectedPreset === 1 ? 'ru' : 'kk'].output.keyPoints[idx].length && (
                                   <span className="w-1 h-3.5 bg-indigo-500 animate-pulse inline-block align-middle ml-1" />
                                 )}
                               </p>
@@ -449,7 +449,7 @@ export default function DemoSection() {
                             </span>
                             <p className="text-[11px] text-gray-400 leading-relaxed">
                               {streamedImportant}
-                              {streamedImportant.length < demoPresets[selectedPreset === null ? 'en' : selectedPreset === 0 ? 'en' : selectedPreset === 1 ? 'ru' : 'kk'].important.length && (
+                              {streamedImportant.length < demoPresets[selectedPreset === null ? 'en' : selectedPreset === 0 ? 'en' : selectedPreset === 1 ? 'ru' : 'kk'].output.important.length && (
                                 <span className="w-1 h-3 bg-white/40 animate-pulse inline-block align-middle ml-0.5" />
                               )}
                             </p>
@@ -464,7 +464,7 @@ export default function DemoSection() {
                             </span>
                             <p className="text-[11px] text-cyan-300/80 leading-relaxed font-technical font-medium">
                               {streamedInsights}
-                              {streamedInsights.length < demoPresets[selectedPreset === null ? 'en' : selectedPreset === 0 ? 'en' : selectedPreset === 1 ? 'ru' : 'kk'].insights.length && (
+                              {streamedInsights.length < demoPresets[selectedPreset === null ? 'en' : selectedPreset === 0 ? 'en' : selectedPreset === 1 ? 'ru' : 'kk'].output.insights.length && (
                                 <span className="w-1 h-3 bg-cyan-400 animate-pulse inline-block align-middle ml-0.5" />
                               )}
                             </p>
